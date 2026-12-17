@@ -3,694 +3,468 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>حاسبة الشفرة اللطيفة</title>
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Google Fonts: Baloo Bhaijaan 2, Nunito, Tajawal, Fredoka -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        arabic: ['"Baloo Bhaijaan 2"', 'sans-serif'],
-                        english: ['"Nunito"', 'sans-serif'],
-                        tajawal: ['"Tajawal"', 'sans-serif'],
-                        fredoka: ['"Fredoka"', 'sans-serif'],
-                    },
-                    colors: {
-                        pastel: {
-                            pink: '#FFD1DC',
-                            blue: '#B5E2FA',
-                            green: '#C1FBA4',
-                            yellow: '#FFF3B0',
-                            purple: '#E2C2FF',
-                            text: '#5D5D5D'
-                        }
-                    },
-                    boxShadow: {
-                        'cute': '0 10px 25px -5px rgba(255, 182, 193, 0.4), 0 8px 10px -6px rgba(255, 182, 193, 0.2)',
-                        'cute-inner': 'inset 0 2px 4px 0 rgba(255, 255, 255, 0.8)',
-                        'cute-btn': '0 6px 0 0 #fbcfe8, 0 8px 15px rgba(0,0,0,0.1)',
-                        'cute-btn-active': '0 0px 0 0 #fbcfe8, 0 2px 5px rgba(0,0,0,0.1)',
-                    }
-                }
-            }
-        }
-    </script>
-    
+    <title>حاسبة شفرة التركيبات اللطيفة 💊✨</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Google Fonts: Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
     <style>
         body {
-            font-family: 'Baloo Bhaijaan 2', sans-serif;
-            background-color: #FFF0F5; /* LavenderBlush */
-            background-image: radial-gradient(#FFD1DC 2px, transparent 2px);
-            background-size: 30px 30px;
-            user-select: none;
-            -webkit-user-select: none;
-            overflow-x: hidden;
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #fdf2f8 0%, #f3e8ff 50%, #e0f2fe 100%);
+            min-height: 100vh;
+            position: relative;
         }
-
-        .font-eng {
-            font-family: 'Nunito', sans-serif;
+        /* خلفية منقطة لطيفة */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: radial-gradient(#f472b6 1px, transparent 1px);
+            background-size: 24px 24px;
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: -1;
         }
-
-        /* Cute Bouncy Button Style */
-        .btn-bouncy {
-            transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1);
-            transform: translateY(0);
-        }
-        
-        .btn-bouncy:active {
-            transform: translateY(6px);
-            box-shadow: 0 0px 0 0 var(--tw-shadow-color, #e2e8f0), 0 2px 5px rgba(0,0,0,0.1);
-        }
-
-        .cute-scrollbar::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        .cute-scrollbar::-webkit-scrollbar-track {
-            background: #FFE4E1;
-            border-radius: 10px;
-        }
-        .cute-scrollbar::-webkit-scrollbar-thumb {
-            background: #FFB6C1;
-            border-radius: 10px;
-            border: 2px solid #FFE4E1;
-        }
-
-        /* Floating Animation */
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-5px); }
-            100% { transform: translateY(0px); }
-        }
-        .animate-float {
-            animation: float 3s ease-in-out infinite;
-        }
-
-        /* === Cloud Buttons CSS === */
-        .dino-clouds-section {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            align-items: center;
-            gap: 20px;
-            margin-top: 30px;
-            width: 100%;
-            z-index: 10;
-        }
-
-        .clouds-wrapper {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            align-items: center;
-            gap: 15px;
-        }
-
+        /* سحب لطيفة */
         .cloud-btn {
-            position: relative; 
-            background: #ffffff; 
-            width: 180px; 
-            height: 65px; 
-            border-radius: 50px; 
-            display: flex; 
-            flex-direction: column; 
-            justify-content: center; 
-            align-items: center; 
-            cursor: pointer; 
-            box-shadow: 0 8px 20px rgba(181, 228, 140, 0.4); 
-            margin: 15px 10px; 
-            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
-            border: none; 
-            z-index: 2;
+            background: #ffffff;
+            border-radius: 50px;
+            box-shadow: 0 8px 20px rgba(236, 72, 153, 0.15);
+            transition: all 0.3s ease;
+            border: 2px solid #fbcfe8;
         }
-        .cloud-btn:hover { 
-            transform: scale(1.05) translateY(-5px); 
-            box-shadow: 0 12px 25px rgba(255, 183, 178, 0.5); 
+        .cloud-btn:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 12px 25px rgba(236, 72, 153, 0.25);
+            border-color: #f472b6;
         }
-        .cloud-btn::before { 
-            content: ''; 
-            position: absolute; 
-            background: #ffffff; 
-            width: 50px; 
-            height: 50px; 
-            border-radius: 50%; 
-            top: -20px; 
-            left: 25px; 
-            z-index: -1; 
+        /* الكرة البللورية لأرشيف التركيبات */
+        .crystal-ball {
+            width: 82px;
+            height: 82px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 25%, #ffffff 0%, #f5d0fe 25%, #c084fc 60%, #7e22ce 95%);
+            box-shadow: 
+                0 0 25px rgba(192, 132, 252, 0.55),
+                inset -8px -8px 20px rgba(88, 28, 135, 0.5),
+                inset 5px 5px 12px rgba(255, 255, 255, 0.9);
+            position: relative;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            animation: floatBall 3.5s ease-in-out infinite;
         }
-        .cloud-btn::after { 
-            content: ''; 
-            position: absolute; 
-            background: #ffffff; 
-            width: 70px; 
-            height: 70px; 
-            border-radius: 50%; 
-            top: -30px; 
-            right: 25px; 
-            z-index: -1; 
+        .crystal-ball::after {
+            content: "";
+            position: absolute;
+            top: 12%;
+            left: 20%;
+            width: 24px;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.75);
+            border-radius: 50%;
+            transform: rotate(-30deg);
+            filter: blur(1px);
         }
-        .cloud-text { 
-            font-family: 'Tajawal', sans-serif; 
-            font-size: 12px; 
-            font-weight: 700; 
-            color: #83c5be; 
-            z-index: 5; 
-            margin-bottom: 2px; 
-            text-align: center; 
-            padding: 0 5px;
+        .crystal-ball-wrapper:hover .crystal-ball {
+            transform: scale(1.12) translateY(-4px);
+            box-shadow: 
+                0 0 38px rgba(217, 70, 239, 0.8),
+                inset -8px -8px 20px rgba(88, 28, 135, 0.55),
+                inset 5px 5px 15px rgba(255, 255, 255, 1);
         }
-        .cloud-code { 
-            font-family: 'Fredoka', sans-serif; 
-            font-size: 15px; 
-            font-weight: 600; 
-            color: #ff9a9e; 
-            z-index: 5; 
-            text-align: center; 
+        .crystal-base {
+            width: 58px;
+            height: 14px;
+            background: linear-gradient(90deg, #a855f7, #ec4899, #a855f7);
+            border-radius: 6px 6px 12px 12px;
+            margin-top: -6px;
+            box-shadow: 0 4px 10px rgba(126, 34, 206, 0.3);
+            z-index: 1;
         }
+        @keyframes floatBall {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        /* فقاعات تحضير التركيبة */
+        @keyframes bubble {
+            0% { transform: translateY(0) scale(0.6); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-35px) scale(1.2); opacity: 0; }
+        }
+        .bubble-1 { animation: bubble 2s infinite ease-in-out; }
+        .bubble-2 { animation: bubble 1.5s infinite ease-in-out 0.5s; }
+        .bubble-3 { animation: bubble 2.2s infinite ease-in-out 1s; }
     </style>
 </head>
-<body class="min-h-screen text-pastel-text flex flex-col items-center py-6 px-4 selection:bg-pastel-pink selection:text-white">
+<body class="flex flex-col items-center justify-between p-4 md:p-8">
 
-    <main class="w-full max-w-lg flex flex-col gap-5 z-10">
-        
-        <!-- Header -->
-        <header class="flex items-center justify-between bg-white/80 backdrop-blur-md px-6 py-4 rounded-3xl shadow-cute border-4 border-white animate-float">
-            <div class="flex items-center gap-3">
-                <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-pink-300 to-purple-300 flex items-center justify-center text-white shadow-md">
-                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-                    </svg>
-                </div>
-                <div>
-                    <h1 class="text-2xl font-extrabold text-pink-500 leading-none">حاسبة الشفرة</h1>
-                    <p class="text-sm text-purple-400 font-bold flex items-center gap-1.5 mt-1">
-                        الكلمة:
-                        <span id="current-cipher-badge" class="font-eng bg-purple-100 px-2 py-0.5 rounded-full text-purple-600 font-black tracking-widest text-xs border border-purple-200">PHOSFATINE</span>
-                    </p>
-                </div>
+    <!-- رأس الصفحة -->
+    <header class="text-center mb-4">
+        <h1 class="text-2xl md:text-3xl font-black text-pink-600 drop-shadow-sm mb-1">✨ حاسبة شفرة التركيبات اللطيفة ✨</h1>
+        <p class="text-purple-600 text-xs md:text-sm font-semibold">صيدليات خليل | نظام حساب أسعار التركيبات</p>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="w-full max-w-xl flex flex-col gap-5">
+
+        <!-- بطاقة النتيجة والتفقيط -->
+        <div class="bg-white/90 backdrop-blur-md rounded-3xl p-5 shadow-xl border border-pink-100 flex flex-col gap-3">
+            <div class="flex justify-between items-center">
+                <span class="text-xs font-bold text-purple-600">السعر (بالتفقيط):</span>
+                <button onclick="copyArabic()" class="bg-purple-100 hover:bg-purple-200 text-purple-700 px-3 py-1.5 rounded-xl transition cursor-pointer flex items-center gap-1 text-xs font-bold shadow-sm">
+                    <span>📋 نسخ التفقيط</span>
+                </button>
             </div>
-            
-            <button id="open-settings" title="تعديل الشفرة" class="w-10 h-10 rounded-full bg-blue-50 text-blue-400 hover:bg-blue-100 hover:text-blue-500 flex items-center justify-center transition-colors shadow-sm border border-blue-200">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-            </button>
-        </header>
-
-        <div class="bg-white rounded-[2rem] shadow-cute border-4 border-white overflow-hidden flex flex-col">
-            
-            <!-- Input Screen (LTR Layout for English Letters) -->
-            <div class="bg-slate-800 p-6 relative">
-                <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px]"></div>
-                
-                <div class="relative z-10 flex flex-col gap-3">
-                    <div class="flex items-center justify-between text-pink-300 text-sm font-bold">
-                        <span class="flex items-center gap-1.5">
-                            <span class="w-3 h-3 rounded-full bg-pink-400 animate-pulse border-2 border-slate-800"></span>
-                            الشفرة المدخلة
-                        </span>
-                        <!-- Piastres equivalent -->
-                        <div id="piastres-hint" class="font-eng bg-slate-700/80 px-3 py-1 rounded-full text-pink-200 text-xs tracking-widest opacity-0 transition-opacity border border-slate-600">
-                            0 piasters
-                        </div>
-                    </div>
-
-                    <!-- LTR Display Container -->
-                    <div id="input-display" dir="ltr" class="text-left font-eng text-4xl sm:text-5xl font-black text-white tracking-[0.2em] h-14 flex items-center overflow-x-auto cute-scrollbar whitespace-nowrap">
-                        <!-- Letters injected here -->
-                    </div>
-                    
-                    <p id="empty-hint" class="text-slate-400 text-sm font-semibold absolute top-1/2 left-6 right-6 -translate-y-1/2 text-center pointer-events-none">
-                        ابدأ بكتابة الشفرة...
-                    </p>
-                </div>
+            <div id="arabicTafqeet" class="text-sm md:text-base font-bold text-purple-900 bg-purple-50/50 p-4 rounded-2xl border border-purple-200 min-h-[50px] flex items-center">
+                سعر التركيبة: صفر جنيه فقط لا غير
             </div>
-
-            <!-- Price Output Box -->
-            <div class="p-6 bg-gradient-to-b from-pink-50/50 to-white flex flex-col gap-5">
-                
-                <!-- Numeric & Text Combined -->
-                <div class="flex flex-col gap-3">
-                    <div class="flex items-end justify-between bg-white px-5 py-4 rounded-3xl border-2 border-pink-100 shadow-sm">
-                        <div class="flex flex-col">
-                            <span class="text-sm font-bold text-pink-400 mb-1">السعر (بالأرقام):</span>
-                            <div class="flex items-baseline gap-1.5 font-eng">
-                                <span id="numeric-price" class="text-4xl font-black text-slate-700 tracking-tight">0.00</span>
-                                <span class="text-lg font-bold text-pink-500 font-arabic">ج.م</span>
-                            </div>
-                        </div>
-                        <button id="btn-copy-num" class="w-12 h-12 rounded-full bg-pink-100 text-pink-500 hover:bg-pink-200 flex items-center justify-center transition-colors shadow-sm">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2" /></svg>
-                        </button>
-                    </div>
-
-                    <div class="flex items-center justify-between bg-white px-5 py-4 rounded-3xl border-2 border-purple-100 shadow-sm">
-                        <div class="flex flex-col flex-grow">
-                            <span class="text-sm font-bold text-purple-400 mb-1">السعر (بالتفقيط):</span>
-                            <p id="text-price" class="text-lg font-bold text-slate-700 leading-tight">
-                                سعر التركيبة: صفر جنيه فقط لا غير
-                            </p>
-                        </div>
-                        <button id="btn-copy-text" class="w-12 h-12 shrink-0 rounded-full bg-purple-100 text-purple-500 hover:bg-purple-200 flex items-center justify-center transition-colors shadow-sm ml-3">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 012-2h2a2 2 0 012-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" /></svg>
-                        </button>
-                    </div>
-                </div>
+            <div class="flex justify-between items-center px-1">
+                <span class="text-xs font-bold text-gray-500">السعر بالأرقام: <span id="numericPrice" class="text-pink-600 font-black text-sm">0.00 ج.م</span></span>
+                <button onclick="copyNumeric()" class="text-xs text-pink-500 hover:underline cursor-pointer font-bold">نسخ بالأرقام 📋</button>
             </div>
         </div>
 
-        <div class="bg-white rounded-[2rem] shadow-cute border-4 border-white p-6 flex flex-col gap-4">
-            <!-- Letter Keys Grid: 5 columns x 2 rows -->
-            <div id="keypad-letters" class="grid grid-cols-5 gap-3" dir="ltr">
-                <!-- Injected via JS -->
+        <!-- بطاقة لوحة الحروف والتحكم -->
+        <div class="bg-white/90 backdrop-blur-md rounded-3xl p-6 shadow-xl border border-pink-100 flex flex-col gap-4">
+
+            <!-- شاشة الحروف المدخلة -->
+            <div class="flex flex-col gap-1.5">
+                <label class="text-xs font-bold text-pink-600">الحروف المدخلة (من اليسار لليمين):</label>
+                <div id="displayBox" dir="ltr" class="w-full h-14 bg-pink-50/60 border border-pink-200 rounded-2xl flex items-center px-4 text-xl font-black text-pink-600 tracking-widest overflow-x-auto shadow-inner">
+                    <span id="placeholderText" class="text-pink-300 text-xs font-normal tracking-normal">اختار الحروف بالترتيب..</span>
+                    <span id="typedLetters"></span>
+                </div>
             </div>
 
+            <!-- شبكة أزرار الحروف (مطابقة للصورة) -->
+            <div class="grid grid-cols-5 gap-2.5">
+                <button onclick="appendLetter('P')" class="bg-white hover:bg-pink-50 border border-pink-100 shadow-sm rounded-2xl py-3 flex flex-col items-center justify-center transition active:scale-95 cursor-pointer">
+                    <span class="text-base font-black text-gray-800">P</span>
+                    <span class="text-[10px] bg-pink-100 text-pink-700 px-2 py-0.5 rounded-full mt-1 font-bold">1</span>
+                </button>
+                <button onclick="appendLetter('H')" class="bg-white hover:bg-pink-50 border border-pink-100 shadow-sm rounded-2xl py-3 flex flex-col items-center justify-center transition active:scale-95 cursor-pointer">
+                    <span class="text-base font-black text-gray-800">H</span>
+                    <span class="text-[10px] bg-pink-100 text-pink-700 px-2 py-0.5 rounded-full mt-1 font-bold">2</span>
+                </button>
+                <button onclick="appendLetter('O')" class="bg-white hover:bg-pink-50 border border-pink-100 shadow-sm rounded-2xl py-3 flex flex-col items-center justify-center transition active:scale-95 cursor-pointer">
+                    <span class="text-base font-black text-gray-800">O</span>
+                    <span class="text-[10px] bg-pink-100 text-pink-700 px-2 py-0.5 rounded-full mt-1 font-bold">3</span>
+                </button>
+                <button onclick="appendLetter('S')" class="bg-white hover:bg-pink-50 border border-pink-100 shadow-sm rounded-2xl py-3 flex flex-col items-center justify-center transition active:scale-95 cursor-pointer">
+                    <span class="text-base font-black text-gray-800">S</span>
+                    <span class="text-[10px] bg-pink-100 text-pink-700 px-2 py-0.5 rounded-full mt-1 font-bold">4</span>
+                </button>
+                <button onclick="appendLetter('F')" class="bg-white hover:bg-pink-50 border border-pink-100 shadow-sm rounded-2xl py-3 flex flex-col items-center justify-center transition active:scale-95 cursor-pointer">
+                    <span class="text-base font-black text-gray-800">F</span>
+                    <span class="text-[10px] bg-pink-100 text-pink-700 px-2 py-0.5 rounded-full mt-1 font-bold">5</span>
+                </button>
+
+                <button onclick="appendLetter('A')" class="bg-white hover:bg-pink-50 border border-pink-100 shadow-sm rounded-2xl py-3 flex flex-col items-center justify-center transition active:scale-95 cursor-pointer">
+                    <span class="text-base font-black text-gray-800">A</span>
+                    <span class="text-[10px] bg-pink-100 text-pink-700 px-2 py-0.5 rounded-full mt-1 font-bold">6</span>
+                </button>
+                <button onclick="appendLetter('T')" class="bg-white hover:bg-pink-50 border border-pink-100 shadow-sm rounded-2xl py-3 flex flex-col items-center justify-center transition active:scale-95 cursor-pointer">
+                    <span class="text-base font-black text-gray-800">T</span>
+                    <span class="text-[10px] bg-pink-100 text-pink-700 px-2 py-0.5 rounded-full mt-1 font-bold">7</span>
+                </button>
+                <button onclick="appendLetter('I')" class="bg-white hover:bg-pink-50 border border-pink-100 shadow-sm rounded-2xl py-3 flex flex-col items-center justify-center transition active:scale-95 cursor-pointer">
+                    <span class="text-base font-black text-gray-800">I</span>
+                    <span class="text-[10px] bg-pink-100 text-pink-700 px-2 py-0.5 rounded-full mt-1 font-bold">8</span>
+                </button>
+                <button onclick="appendLetter('N')" class="bg-white hover:bg-pink-50 border border-pink-100 shadow-sm rounded-2xl py-3 flex flex-col items-center justify-center transition active:scale-95 cursor-pointer">
+                    <span class="text-base font-black text-gray-800">N</span>
+                    <span class="text-[10px] bg-pink-100 text-pink-700 px-2 py-0.5 rounded-full mt-1 font-bold">9</span>
+                </button>
+                <button onclick="appendLetter('E')" class="bg-white hover:bg-pink-50 border border-pink-100 shadow-sm rounded-2xl py-3 flex flex-col items-center justify-center transition active:scale-95 cursor-pointer">
+                    <span class="text-base font-black text-gray-800">E</span>
+                    <span class="text-[10px] bg-pink-100 text-pink-700 px-2 py-0.5 rounded-full mt-1 font-bold">0</span>
+                </button>
+            </div>
+
+            <!-- خط فاصل منقط -->
             <hr class="border-pink-100 border-dashed my-1">
 
-            <!-- Control Keys -->
-            <div class="grid grid-cols-2 gap-4">
-                <button id="btn-backspace" class="btn-bouncy shadow-cute-btn shadow-pink-200 bg-pink-100 text-pink-600 rounded-2xl py-4 flex items-center justify-center gap-2 font-bold text-lg">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2M3 12l6.414 6.414a2 2 0 001.414.586H19a2 2 0 002-2V6a2 2 0 00-2-2h-9.172a2 2 0 00-1.414.586L3 12z" />
-                    </svg>
-                    حذف حرف
+            <!-- أزرار مسح الكل وحذف حرف -->
+            <div class="grid grid-cols-2 gap-3">
+                <button onclick="clearAll()" class="bg-pink-100 hover:bg-pink-200 text-pink-600 font-bold py-3.5 rounded-2xl shadow-sm transition flex items-center justify-center gap-2 cursor-pointer text-xs md:text-sm">
+                    <span>🗑️ مسح الكل</span>
                 </button>
-                <button id="btn-clear" class="btn-bouncy shadow-cute-btn shadow-rose-200 bg-rose-100 text-rose-500 rounded-2xl py-4 flex items-center justify-center gap-2 font-bold text-lg">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                    </svg>
-                    مسح الكل
+                <button onclick="backspaceLetter()" class="bg-pink-50 hover:bg-pink-100 border border-pink-200 text-pink-600 font-bold py-3.5 rounded-2xl shadow-sm transition flex items-center justify-center gap-2 cursor-pointer text-xs md:text-sm">
+                    <span>⌫ حذف حرف</span>
                 </button>
             </div>
+
         </div>
+
+        <!-- قسم الدايناصور + الكرة البللورية لأرشيف التركيبات -->
+        <div class="flex flex-col gap-3">
+            <div class="flex flex-wrap justify-center items-center gap-4">
+                <!-- الدايناصور الكيوت -->
+                <div class="relative bg-pink-50/80 px-4 py-2.5 rounded-2xl border border-pink-200 flex items-center gap-3 shadow-sm">
+                    <svg width="55" height="55" viewBox="0 0 100 100" class="drop-shadow-sm">
+                        <path d="M30 75 C30 50, 45 40, 60 45 C75 50, 80 65, 75 80 C70 90, 35 90, 30 75 Z" fill="#86efac" />
+                        <circle cx="65" cy="40" r="18" fill="#86efac" />
+                        <circle cx="70" cy="36" r="2.5" fill="#1f2937" />
+                        <circle cx="73" cy="40" r="3.5" fill="#f472b6" opacity="0.6" />
+                        <path d="M72 44 Q76 47 79 44" stroke="#1f2937" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <polygon points="45,35 50,25 55,35" fill="#4ade80" />
+                        <polygon points="55,33 60,23 65,33" fill="#4ade80" />
+                        <path d="M55 55 Q50 60 55 65" stroke="#4ade80" stroke-width="4" fill="none" stroke-linecap="round"/>
+                        <ellipse cx="65" cy="22" rx="10" ry="4" fill="white" stroke="#cbd5e1" stroke-width="1"/>
+                        <rect x="61" y="14" width="8" height="8" fill="white" stroke="#cbd5e1" stroke-width="1"/>
+                        <rect x="63" y="15" width="4" height="6" fill="#ef4444" />
+                        <rect x="61" y="17" width="8" height="2" fill="#ef4444" />
+                        <path d="M20 75 L30 55 L40 75 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                        <rect x="27" y="50" width="6" height="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                        <path d="M23 67 Q30 63 37 67" fill="#38bdf8" />
+                        <circle cx="30" cy="45" r="2.5" fill="#38bdf8" class="bubble-1"/>
+                        <circle cx="25" cy="40" r="2" fill="#38bdf8" class="bubble-2"/>
+                        <circle cx="35" cy="38" r="3" fill="#38bdf8" class="bubble-3"/>
+                    </svg>
+                    <div>
+                        <p class="text-[11px] font-bold text-pink-500">المساعد الصيدلاني</p>
+                        <p class="text-xs font-bold text-gray-700">"جاري تحضير التركيبة بدقة.. 🧪✨"</p>
+                    </div>
+                </div>
+
+                <!-- الكرة البللورية (لينك أرشيف التركيبات) -->
+                <a href="https://mzalkhalilpharma-sudo.github.io/lab-archive/" target="_blank" rel="noopener noreferrer" class="crystal-ball-wrapper flex flex-col items-center cursor-pointer group no-underline" title="فتح أرشيف التركيبات">
+                    <div class="crystal-ball flex flex-col items-center justify-center relative">
+                        <span class="text-xl drop-shadow-sm">🔮</span>
+                        <span class="text-[10px] font-black text-white drop-shadow-md leading-tight text-center px-1">أرشيف<br>التركيبات</span>
+                    </div>
+                    <div class="crystal-base"></div>
+                    <span class="text-[10px] font-bold text-purple-700 mt-1 group-hover:text-pink-600 transition">افتح الأرشيف ✨</span>
+                </a>
+            </div>
+
+            <!-- أزرار السحب للأكواد -->
+            <p class="text-xs font-bold text-purple-700 text-center mt-1">☁️ أسرار المعامل وأكواد التركيبات (اضغط للنسخ):</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <!-- تراكيب عجمي -->
+                <button onclick="copyCloudText('154977', 'تراكيب عجمي')" class="cloud-btn py-2.5 px-4 flex items-center justify-between cursor-pointer group">
+                    <div class="flex items-center gap-2">
+                        <span class="text-lg">☁️</span>
+                        <div class="text-right">
+                            <p class="text-xs font-bold text-gray-700 group-hover:text-pink-600">تراكيب عجمي</p>
+                            <p class="text-xs text-pink-500 font-mono font-bold">154977</p>
+                        </div>
+                    </div>
+                    <span class="text-[10px] bg-pink-100 text-pink-600 px-2 py-0.5 rounded-lg opacity-0 group-hover:opacity-100 transition">نسخ</span>
+                </button>
+
+                <!-- تراكيب كفر عبده -->
+                <button onclick="copyCloudText('168614', 'تراكيب كفر عبده')" class="cloud-btn py-2.5 px-4 flex items-center justify-between cursor-pointer group">
+                    <div class="flex items-center gap-2">
+                        <span class="text-lg">☁️</span>
+                        <div class="text-right">
+                            <p class="text-xs font-bold text-gray-700 group-hover:text-pink-600">تراكيب كفر عبده</p>
+                            <p class="text-xs text-pink-500 font-mono font-bold">168614</p>
+                        </div>
+                    </div>
+                    <span class="text-[10px] bg-pink-100 text-pink-600 px-2 py-0.5 rounded-lg opacity-0 group-hover:opacity-100 transition">نسخ</span>
+                </button>
+
+                <!-- معمل مصطفى كامل -->
+                <button onclick="copyCloudText('90990', 'تركيبة معمل مصطفى كامل')" class="cloud-btn py-2.5 px-4 flex items-center justify-between cursor-pointer group">
+                    <div class="flex items-center gap-2">
+                        <span class="text-lg">☁️</span>
+                        <div class="text-right">
+                            <p class="text-xs font-bold text-gray-700 group-hover:text-pink-600">معمل مصطفى كامل</p>
+                            <p class="text-xs text-pink-500 font-mono font-bold">90990</p>
+                        </div>
+                    </div>
+                    <span class="text-[10px] bg-pink-100 text-pink-600 px-2 py-0.5 rounded-lg opacity-0 group-hover:opacity-100 transition">نسخ</span>
+                </button>
+
+                <!-- كود التركيبات الأساسي مع Tooltip بالحرفين PF -->
+                <div class="relative group/tooltip">
+                    <button onclick="copyCloudText('105636', 'كود التركيبات الأساسي')" class="cloud-btn py-2.5 px-4 w-full flex items-center justify-between cursor-pointer">
+                        <div class="flex items-center gap-2">
+                            <span class="text-lg">☁️</span>
+                            <div class="text-right">
+                                <p class="text-xs font-bold text-gray-700 group-hover/tooltip:text-pink-600">التركيبات الأساسي</p>
+                                <p class="text-xs text-pink-500 font-mono font-bold">105636</p>
+                            </div>
+                        </div>
+                        <span class="text-[10px] bg-pink-100 text-pink-600 px-2 py-0.5 rounded-lg opacity-0 group-hover/tooltip:opacity-100 transition">نسخ</span>
+                    </button>
+                    <!-- Tooltip PF -->
+                    <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 hidden group-hover/tooltip:flex flex-col items-center pointer-events-none z-20">
+                        <div class="bg-gray-800 text-white text-xs font-mono font-bold py-1 px-2.5 rounded-lg shadow-lg whitespace-nowrap">
+                            PF
+                        </div>
+                        <div class="w-2 h-2 bg-gray-800 rotate-45 -mt-1"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
     </main>
 
-    <!-- NEW SECTION: Dino Clouds -->
-    <div class="dino-clouds-section max-w-4xl mx-auto">
-        <div class="clouds-wrapper">
-            <!-- Cloud 1 -->
-            <button class="cloud-btn" onclick="copyCloud('154977', 'تراكيب عجمي')">
-                <span class="cloud-text">تراكيب عجمي</span>
-                <span class="cloud-code">154977</span>
-            </button>
-            
-            <!-- Cloud 2 -->
-            <button class="cloud-btn" onclick="copyCloud('168614', 'تراكيب كفر عبده')">
-                <span class="cloud-text">تراكيب كفر عبده</span>
-                <span class="cloud-code">168614</span>
-            </button>
-
-            <!-- Cloud 3 -->
-            <button class="cloud-btn" onclick="copyCloud('90990', 'تركيبة معمل مصطفى كامل')">
-                <span class="cloud-text">تركيبة مصطفى كامل</span>
-                <span class="cloud-code">90990</span>
-            </button>
-
-            <!-- Cloud 4: PF -->
-            <button class="cloud-btn" style="width: 195px;" onclick="copyCloud('105636', 'PHARAMCEUTICAL FORMULA (PF)')">
-                <span class="cloud-text" style="font-size: 10px;">PF FORMULA</span>
-                <span class="cloud-code">105636</span>
-            </button>
-        </div>
-
-        <!-- Dinosaur SVG -->
-        <div class="drop-shadow-lg transition-transform hover:scale-105 duration-300">
-            <svg viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg">
-                <!-- Bubbles -->
-                <circle cx="140" cy="50" r="6" fill="#ffb7b2" opacity="0.8"><animate attributeName="cy" values="50;10" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.8;0" dur="2s" repeatCount="indefinite"/></circle>
-                <circle cx="155" cy="70" r="4" fill="#ffb7b2" opacity="0.8"><animate attributeName="cy" values="70;20" dur="2.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.8;0" dur="2.5s" repeatCount="indefinite"/></circle>
-                <circle cx="130" cy="65" r="5" fill="#ffb7b2" opacity="0.8"><animate attributeName="cy" values="65;15" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.8;0" dur="1.8s" repeatCount="indefinite"/></circle>
-                <!-- Dino Body -->
-                <path d="M 40 180 C 40 180, 20 120, 50 80 C 60 50, 80 40, 100 40 C 120 40, 130 55, 125 70 C 120 85, 100 85, 90 90 C 80 95, 80 110, 85 120 C 95 140, 140 140, 140 180 Z" fill="#99d98c"/>
-                <path d="M 40 180 C 40 180, 45 140, 65 120 C 80 140, 110 140, 140 180 Z" fill="#b5e48c" opacity="0.5"/>
-                <!-- Face -->
-                <circle cx="105" cy="55" r="5" fill="#2d2d2d"/><circle cx="107" cy="54" r="1.5" fill="#ffffff"/>
-                <circle cx="85" cy="55" r="5" fill="#2d2d2d"/><circle cx="87" cy="54" r="1.5" fill="#ffffff"/>
-                <ellipse cx="75" cy="62" rx="6" ry="3.5" fill="#ffb7b2" opacity="0.7"/>
-                <ellipse cx="115" cy="62" rx="6" ry="3.5" fill="#ffb7b2" opacity="0.7"/>
-                <path d="M 90 62 Q 95 68 100 62" fill="none" stroke="#2d2d2d" stroke-width="2" stroke-linecap="round"/>
-                <!-- Arms & Flask -->
-                <path d="M 85 105 Q 110 120 125 105" fill="none" stroke="#99d98c" stroke-width="12" stroke-linecap="round"/>
-                <path d="M 125 105 L 135 65 L 145 65 L 155 105 C 160 115 120 115 125 105 Z" fill="#ffb7b2" opacity="0.9"/>
-                <path d="M 125 105 C 125 115 155 115 155 105 Z" fill="#ffb7b2"/>
-                <rect x="137" y="55" width="6" height="10" fill="#f8f9fa" rx="2"/>
-                <!-- Sparkles -->
-                <path d="M 20 50 L 25 60 L 35 65 L 25 70 L 20 80 L 15 70 L 5 65 L 15 60 Z" fill="#ffda3d" transform="scale(0.5) translate(20, -20)"/>
-            </svg>
-        </div>
+    <!-- إشعار Toast منبثق -->
+    <div id="toast" class="fixed bottom-5 bg-gray-900/90 text-white px-5 py-2.5 rounded-xl shadow-2xl transition-all duration-300 transform translate-y-20 opacity-0 z-50 text-xs font-bold flex items-center gap-2 backdrop-blur-sm border border-gray-700">
+        <span>✨</span>
+        <span id="toastMsg">تم النسخ بنجاح!</span>
     </div>
 
-    <!-- Cute Footer -->
-    <footer class="mt-6 mb-2 text-center text-sm font-eng font-extrabold text-pink-400 tracking-wide flex items-center justify-center gap-1.5 z-10 transition-transform hover:scale-105 cursor-default">
+    <!-- تذييل الصفحة -->
+    <footer class="mt-6 text-center text-xs font-bold text-purple-600 flex items-center justify-center gap-1.5">
         <span>Developed by: Mena Nazih</span>
-        <span class="animate-pulse">💖</span>
+        <span class="text-pink-500 animate-pulse">💖</span>
     </footer>
 
-    <!-- Modal for Settings -->
-    <div id="modal-settings" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden opacity-0 transition-opacity">
-        <div class="bg-white rounded-[2rem] shadow-2xl border-4 border-pink-100 w-full max-w-sm overflow-hidden transform scale-95 transition-transform duration-300" id="modal-content">
-            <div class="bg-gradient-to-r from-pink-100 to-purple-100 px-6 py-4 flex items-center justify-between">
-                <h3 class="font-extrabold text-slate-700 text-xl flex items-center gap-2">
-                    <span>✨</span> إعدادات الشفرة
-                </h3>
-                <button id="close-settings" class="w-8 h-8 bg-white/50 rounded-full flex items-center justify-center text-slate-500 hover:bg-white transition-colors">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" /></svg>
-                </button>
-            </div>
-            
-            <div class="p-6 flex flex-col gap-4">
-                <p class="text-sm text-slate-500 font-bold leading-relaxed text-center">
-                    اكتب كلمة شفرة من <span class="text-pink-500">10 حروف إنجليزية</span> مختلفة. سيتم ترتيب الأزرار بنفس ترتيب الكلمة.
-                </p>
-
-                <div dir="ltr">
-                    <input type="text" id="input-cipher" maxlength="10" placeholder="PHOSFATINE" class="w-full bg-slate-50 px-4 py-4 rounded-2xl border-2 border-slate-200 font-eng text-center tracking-[0.3em] uppercase font-black text-slate-700 focus:border-pink-400 focus:ring-4 focus:ring-pink-100 outline-none text-xl transition-all">
-                </div>
-                <p id="error-msg" class="text-rose-500 text-sm font-bold text-center hidden">يجب إدخال 10 حروف غير مكررة!</p>
-
-                <div class="flex gap-3 mt-2">
-                    <button id="btn-save" class="flex-1 bg-pink-400 text-white font-bold py-3.5 rounded-2xl hover:bg-pink-500 active:scale-95 transition-all shadow-md">
-                        حفظ الكلمة
-                    </button>
-                    <button id="btn-reset" class="flex-1 bg-slate-100 text-slate-600 font-bold py-3.5 rounded-2xl hover:bg-slate-200 active:scale-95 transition-all">
-                        الافتراضي
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Cute Toast Notification -->
-    <div id="toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 bg-white px-6 py-3.5 rounded-full shadow-cute border-2 border-pink-200 flex items-center gap-3 text-pink-600 font-bold text-sm z-50 transform translate-y-20 opacity-0 transition-all duration-400 pointer-events-none whitespace-nowrap">
-        <span class="text-xl" id="toast-icon">💖</span>
-        <span id="toast-text">تم النسخ بنجاح!</span>
-    </div>
-
+    <!-- جافاسكريبت -->
     <script>
-        // Constants & State
-        const DEFAULT_CIPHER = "PHOSFATINE";
-        let currentCipher = localStorage.getItem('cute_cipher') || DEFAULT_CIPHER;
-        let enteredLetters = "";
+        const cipherMap = {
+            'P': '1', 'H': '2', 'O': '3', 'S': '4', 'F': '5',
+            'A': '6', 'T': '7', 'I': '8', 'N': '9', 'E': '0'
+        };
 
-        // DOM Elements
-        const displayDiv = document.getElementById('input-display');
-        const emptyHint = document.getElementById('empty-hint');
-        const piastresHint = document.getElementById('piastres-hint');
-        const numPriceEl = document.getElementById('numeric-price');
-        const textPriceEl = document.getElementById('text-price');
-        const keypadContainer = document.getElementById('keypad-letters');
-        const cipherBadge = document.getElementById('current-cipher-badge');
-        const toast = document.getElementById('toast');
-        const toastText = document.getElementById('toast-text');
-        const toastIcon = document.getElementById('toast-icon');
-        
-        const modal = document.getElementById('modal-settings');
-        const modalContent = document.getElementById('modal-content');
-        const inputCipher = document.getElementById('input-cipher');
-        const errorMsg = document.getElementById('error-msg');
+        let currentLetters = [];
 
-        // ==== 1. Logic: Tafqeet Engine (Arabic Currency Number to Words) ====
-        function tafqeetEgyptian(pounds, piastres) {
-            if (pounds === 0 && piastres === 0) return "صفر جنيه";
-
-            const ones = ["", "واحد", "اثنان", "ثلاثة", "أربعة", "خمسة", "ستة", "سبعة", "ثمانية", "تسعة"];
-            const tens = ["", "عشرة", "عشرون", "ثلاثون", "أربعون", "خمسون", "ستون", "سبعون", "ثمانون", "تسعون"];
-            const teens = ["عشرة", "أحد عشر", "اثنا عشر", "ثلاثة عشر", "أربعة عشر", "خمسة عشر", "ستة عشر", "سبعة عشر", "ثمانية عشر", "تسعة عشر"];
-            const hundreds = ["", "مائة", "مائتان", "ثلاثمائة", "أربعمائة", "خمسمائة", "ستمائة", "سبعمائة", "ثمانمائة", "تسعمائة"];
-
-            function convertToText(num) {
-                if (num === 0) return "";
-                if (num < 10) return ones[num];
-                if (num >= 10 && num < 20) return teens[num - 10];
-                if (num >= 20 && num < 100) {
-                    const u = num % 10;
-                    const t = Math.floor(num / 10);
-                    return u === 0 ? tens[t] : ones[u] + " و" + tens[t];
-                }
-                if (num >= 100 && num < 1000) {
-                    const h = Math.floor(num / 100);
-                    const rem = num % 100;
-                    if (rem === 0) return hundreds[h];
-                    return hundreds[h] + " و" + convertToText(rem);
-                }
-                if (num >= 1000 && num < 1000000) {
-                    const th = Math.floor(num / 1000);
-                    const rem = num % 1000;
-                    let thWord = "";
-                    if (th === 1) thWord = "ألف";
-                    else if (th === 2) thWord = "ألفان";
-                    else if (th >= 3 && th <= 10) thWord = convertToText(th) + " آلاف";
-                    else thWord = convertToText(th) + " ألفاً";
-                    
-                    if (rem === 0) return thWord;
-                    return thWord + " و" + convertToText(rem);
-                }
-                return num.toString();
-            }
-
-            let poundText = "";
-            if (pounds > 0) {
-                if (pounds === 1) poundText = "جنيه واحد";
-                else if (pounds === 2) poundText = "جنيهان";
-                else if (pounds >= 3 && pounds <= 10) poundText = convertToText(pounds) + " جنيهات";
-                else poundText = convertToText(pounds) + " جنيهاً";
-            }
-
-            let piasterText = "";
-            if (piastres > 0) {
-                if (piastres === 1) piasterText = "قرش واحد";
-                else if (piastres === 2) piasterText = "قرشان";
-                else if (piastres >= 3 && piastres <= 10) piasterText = convertToText(piastres) + " قروش";
-                else piasterText = convertToText(piastres) + " قرشاً";
-            }
-
-            if (pounds > 0 && piastres > 0) return poundText + " و" + piasterText;
-            if (pounds > 0) return poundText;
-            return piasterText;
+        function appendLetter(letter) {
+            currentLetters.push(letter);
+            updateDisplay();
         }
 
-        // ==== 2. UI Updates & Calculators ====
-        function getCipherMap() {
-            const map = {};
-            for (let i = 0; i < 10; i++) {
-                const char = currentCipher[i].toUpperCase();
-                map[char] = (i === 9) ? 0 : i + 1;
-            }
-            return map;
+        function backspaceLetter() {
+            currentLetters.pop();
+            updateDisplay();
         }
 
-        function buildKeypad() {
-            keypadContainer.innerHTML = '';
-            const map = getCipherMap();
-            
-            for (let i = 0; i < currentCipher.length; i++) {
-                const char = currentCipher[i].toUpperCase();
-                const digit = map[char];
-                
-                const btn = document.createElement('button');
-                btn.className = "btn-bouncy flex flex-col items-center justify-center py-3 bg-white shadow-cute-btn shadow-slate-200 border-2 border-slate-100 rounded-2xl text-slate-700 hover:text-pink-500 hover:border-pink-200 transition-colors group";
-                
-                btn.innerHTML = `
-                    <span class="font-eng text-2xl font-black group-hover:scale-110 transition-transform">${char}</span>
-                    <span class="font-eng bg-slate-100 text-slate-500 text-[11px] font-bold px-2 py-0.5 rounded-full mt-1 group-hover:bg-pink-100 group-hover:text-pink-500">${digit}</span>
-                `;
-                
-                btn.addEventListener('click', () => {
-                    if(enteredLetters.length < 12) {
-                        enteredLetters += char;
-                        updateScreen();
-                    }
-                });
-                
-                keypadContainer.appendChild(btn);
-            }
-            cipherBadge.textContent = currentCipher;
+        function clearAll() {
+            currentLetters = [];
+            updateDisplay();
         }
 
-        function updateScreen() {
-            if (enteredLetters === "") {
-                displayDiv.innerHTML = "";
-                emptyHint.style.display = "block";
-                piastresHint.style.opacity = "0";
-                numPriceEl.textContent = "0.00";
-                textPriceEl.textContent = "سعر التركيبة: صفر جنيه فقط لا غير";
+        document.addEventListener('keydown', (e) => {
+            const key = e.key.toUpperCase();
+            if (cipherMap[key]) {
+                appendLetter(key);
+            } else if (e.key === 'Backspace') {
+                backspaceLetter();
+            }
+        });
+
+        function updateDisplay() {
+            const typedSpan = document.getElementById('typedLetters');
+            const placeholder = document.getElementById('placeholderText');
+
+            if (currentLetters.length === 0) {
+                placeholder.style.display = 'inline';
+                typedSpan.textContent = '';
+            } else {
+                placeholder.style.display = 'none';
+                typedSpan.textContent = currentLetters.join('');
+            }
+
+            calculatePrice();
+        }
+
+        function calculatePrice() {
+            if (currentLetters.length === 0) {
+                document.getElementById('numericPrice').textContent = '0.00 ج.م';
+                document.getElementById('arabicTafqeet').textContent = 'سعر التركيبة: صفر جنيه فقط لا غير';
                 return;
             }
 
-            emptyHint.style.display = "none";
-            
-            displayDiv.innerHTML = enteredLetters.split('').map(char => 
-                `<span class="mx-0.5 inline-block text-pink-300 transform scale-110 drop-shadow-md">${char}</span>`
-            ).join('');
-            
-            displayDiv.scrollLeft = displayDiv.scrollWidth;
+            const digitsStr = currentLetters.map(l => cipherMap[l]).join('');
+            const qirshValue = parseInt(digitsStr, 10);
+            const pounds = qirshValue / 100;
 
-            const map = getCipherMap();
-            let piastersStr = "";
-            for (let char of enteredLetters) {
-                if (map[char] !== undefined) piastersStr += map[char];
-            }
-            
-            const totalPiastres = parseInt(piastersStr || "0", 10);
-            piastresHint.textContent = `${totalPiastres} قرش`;
-            piastresHint.style.opacity = "1";
-
-            const pounds = Math.floor(totalPiastres / 100);
-            const piasters = totalPiastres % 100;
-
-            numPriceEl.textContent = (totalPiastres / 100).toFixed(2);
-            
-            const arabicWords = tafqeetEgyptian(pounds, piasters);
-            textPriceEl.textContent = `سعر التركيبة: ${arabicWords} فقط لا غير`;
+            document.getElementById('numericPrice').textContent = pounds.toFixed(2) + ' ج.م';
+            document.getElementById('arabicTafqeet').textContent = `سعر التركيبة: ${tafqeetArabic(qirshValue)}`;
         }
 
-        // ==== 3. Actions & Clipboard ====
-        function showToastMessage(msg, icon = '💖') {
-            toastText.textContent = msg;
-            toastIcon.textContent = icon;
+        function tafqeetArabic(qirsh) {
+            if (qirsh === 0) return 'صفر جنيه فقط لا غير';
+
+            const pounds = Math.floor(qirsh / 100);
+            const remainderQirsh = qirsh % 100;
+
+            let result = '';
+
+            if (pounds > 0) {
+                result += numberToWords(pounds);
+                if (pounds === 1) result += ' جنيه';
+                else if (pounds === 2) result += ' جنيهان';
+                else if (pounds >= 3 && pounds <= 10) result += ' جنيهات';
+                else result += ' جنيهًا';
+            }
+
+            if (remainderQirsh > 0) {
+                if (pounds > 0) result += ' و ';
+                result += numberToWords(remainderQirsh);
+                if (remainderQirsh === 1) result += ' قرش';
+                else if (remainderQirsh === 2) result += ' قرشان';
+                else if (remainderQirsh >= 3 && remainderQirsh <= 10) result += ' قروش';
+                else result += ' قرشًا';
+            }
+
+            result += ' فقط لا غير';
+            return result;
+        }
+
+        function numberToWords(n) {
+            const units = ['', 'واحد', 'اثنان', 'ثلاثة', 'أربعة', 'خمسة', 'ستة', 'سبعة', 'ثمانية', 'تسعة', 'عشرة', 'أحد عشر', 'اثنا عشر', 'ثلاثة عشر', 'أربعة عشر', 'خمسة عشر', 'ستة عشر', 'سبعة عشر', 'ثمانية عشر', 'تسعة عشر'];
+            const tens = ['', '', 'عشرون', 'ثلاثون', 'أربعون', 'خمسون', 'ستون', 'سبعون', 'ثمانون', 'تسعون'];
+            const hundreds = ['', 'مائة', 'مائتان', 'ثلاث مائة', 'أربع مائة', 'خمس مائة', 'ست مائة', 'سبع مائة', 'ثمان مائة', 'تسع مائة'];
+
+            if (n === 0) return '';
+            if (n < 20) return units[n];
+            if (n < 100) {
+                let t = Math.floor(n / 10);
+                let u = n % 10;
+                return (u !== 0 ? units[u] + ' و' : '') + tens[t];
+            }
+            if (n < 1000) {
+                let h = Math.floor(n / 100);
+                let rem = n % 100;
+                return hundreds[h] + (rem !== 0 ? ' و' + numberToWords(rem) : '');
+            }
+            return n.toString();
+        }
+
+        function copyNumeric() {
+            if (currentLetters.length === 0) {
+                showToast('الرجاء إدخال الحروف أولاً!');
+                return;
+            }
+            const digitsStr = currentLetters.map(l => cipherMap[l]).join('');
+            const pounds = (parseInt(digitsStr, 10) / 100).toFixed(2);
+            navigator.clipboard.writeText(`سعر التركيبة: ${pounds} ج.م`);
+            showToast('تم نسخ السعر بالأرقام بنجاح! 📋');
+        }
+
+        function copyArabic() {
+            if (currentLetters.length === 0) {
+                showToast('الرجاء إدخال الحروف أولاً!');
+                return;
+            }
+            const digitsStr = currentLetters.map(l => cipherMap[l]).join('');
+            const qirshValue = parseInt(digitsStr, 10);
+            navigator.clipboard.writeText(`سعر التركيبة: ${tafqeetArabic(qirshValue)}`);
+            showToast('تم نسخ التفقيط العربي بنجاح! ✨');
+        }
+
+        function copyCloudText(code, name) {
+            navigator.clipboard.writeText(code);
+            showToast(`تم نسخ كود (${name}: ${code}) بنجاح! ☁️`);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            toastMsg.textContent = message;
             toast.classList.remove('translate-y-20', 'opacity-0');
             toast.classList.add('translate-y-0', 'opacity-100');
+
             setTimeout(() => {
                 toast.classList.remove('translate-y-0', 'opacity-100');
                 toast.classList.add('translate-y-20', 'opacity-0');
-            }, 2500);
+            }, 2000);
         }
-
-        function fallbackCopyTextToClipboard(text, successMsg, icon = '💖') {
-            var textArea = document.createElement("textarea");
-            textArea.value = text;
-            textArea.style.top = "0";
-            textArea.style.left = "0";
-            textArea.style.position = "fixed";
-            document.body.appendChild(textArea);
-            textArea.focus();
-            textArea.select();
-            try {
-                document.execCommand('copy');
-                showToastMessage(successMsg, icon);
-            } catch (err) {
-                showToastMessage("تعذر النسخ!", '❌');
-            }
-            document.body.removeChild(textArea);
-        }
-
-        function copyCloud(code, name) {
-            fallbackCopyTextToClipboard(code, 'تم نسخ كود: ' + name, '☁️');
-        }
-
-        document.getElementById('btn-copy-num').addEventListener('click', () => {
-            const txt = `سعر التركيبة: ${numPriceEl.textContent} ج.م`;
-            fallbackCopyTextToClipboard(txt, "تم نسخ السعر بالأرقام!");
-        });
-
-        document.getElementById('btn-copy-text').addEventListener('click', () => {
-            fallbackCopyTextToClipboard(textPriceEl.textContent, "تم نسخ التفقيط بنجاح!");
-        });
-
-        document.getElementById('btn-backspace').addEventListener('click', () => {
-            if (enteredLetters.length > 0) {
-                enteredLetters = enteredLetters.slice(0, -1);
-                updateScreen();
-            }
-        });
-
-        document.getElementById('btn-clear').addEventListener('click', () => {
-            enteredLetters = "";
-            updateScreen();
-        });
-
-        // ==== 4. Keyboard Support ====
-        document.addEventListener('keydown', (e) => {
-            if (!modal.classList.contains('hidden')) return;
-            
-            const key = e.key.toUpperCase();
-            if (getCipherMap()[key] !== undefined && enteredLetters.length < 12) {
-                enteredLetters += key;
-                updateScreen();
-                e.preventDefault();
-            } else if (e.key === "Backspace") {
-                if (enteredLetters.length > 0) {
-                    enteredLetters = enteredLetters.slice(0, -1);
-                    updateScreen();
-                }
-                e.preventDefault();
-            } else if (e.key === "Delete" || e.key === "Escape") {
-                enteredLetters = "";
-                updateScreen();
-                e.preventDefault();
-            }
-        });
-
-        // ==== 5. Settings Modal Logic ====
-        function openModal() {
-            inputCipher.value = currentCipher;
-            errorMsg.classList.add('hidden');
-            modal.classList.remove('hidden');
-            setTimeout(() => {
-                modal.classList.remove('opacity-0');
-                modalContent.classList.remove('scale-95');
-                modalContent.classList.add('scale-100');
-            }, 10);
-        }
-
-        function closeModal() {
-            modal.classList.add('opacity-0');
-            modalContent.classList.remove('scale-100');
-            modalContent.classList.add('scale-95');
-            setTimeout(() => {
-                modal.classList.add('hidden');
-            }, 300);
-        }
-
-        document.getElementById('open-settings').addEventListener('click', openModal);
-        document.getElementById('close-settings').addEventListener('click', closeModal);
-        
-        inputCipher.addEventListener('input', (e) => {
-            e.target.value = e.target.value.replace(/[^a-zA-Z]/g, '').toUpperCase();
-        });
-
-        document.getElementById('btn-save').addEventListener('click', () => {
-            const val = inputCipher.value;
-            const uniqueChars = new Set(val);
-            
-            if (val.length === 10 && uniqueChars.size === 10) {
-                currentCipher = val;
-                localStorage.setItem('cute_cipher', currentCipher);
-                enteredLetters = "";
-                buildKeypad();
-                updateScreen();
-                closeModal();
-                showToastMessage("تم تحديث الشفرة! 💖");
-            } else {
-                errorMsg.classList.remove('hidden');
-            }
-        });
-
-        document.getElementById('btn-reset').addEventListener('click', () => {
-            currentCipher = DEFAULT_CIPHER;
-            localStorage.removeItem('cute_cipher');
-            inputCipher.value = DEFAULT_CIPHER;
-            errorMsg.classList.add('hidden');
-            enteredLetters = "";
-            buildKeypad();
-            updateScreen();
-            closeModal();
-            showToastMessage("تمت استعادة الشفرة الأصلية! ✨");
-        });
-
-        // Initialize
-        buildKeypad();
-        updateScreen();
-
     </script>
 </body>
 </html>
